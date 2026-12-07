@@ -14,10 +14,11 @@
   <Overview>Memoryloss-Wiki with integrated MySQL database and optional cluster support.</Overview>
   <Category>Tools:</Category>
 
-  <WebUI>http://[IP]:[PORT:80]/</WebUI>
-  <Icon>https://raw.githubusercontent.com/Alexshailoh4/Resources/main/logos/memoryloss-wiki_256x256.png</Icon>
-  <Shell>bash</Shell>
-  <ExtraParams>--stop-timeout=180</ExtraParams>
+<WebUI>http://[IP]:[PORT:80]/</WebUI>
+<TemplateURL>https://raw.githubusercontent.com/Alexshailoh4/Resources/main/Unraid/my-docker/memoryloss-wiki.xml</TemplateURL>
+<Icon>https://raw.githubusercontent.com/Alexshailoh4/Resources/main/Memoryloss-Wiki/pictures/memoryloss-wiki_256x256.png</Icon>
+<Shell>bash</Shell>
+<ExtraParams>--stop-timeout=180</ExtraParams>
 
   <!-- Network -->
 
