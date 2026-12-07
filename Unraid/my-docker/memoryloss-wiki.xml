@@ -1,0 +1,274 @@
+<?xml version="1.0"?>
+<Container version="2">
+
+  <Name>Memoryloss-Wiki</Name>
+  <Repository>ghcr.io/alexshailoh4/memoryloss-wiki:latest</Repository>
+  <Registry>https://ghcr.io</Registry>
+
+  <Network>bridge</Network>
+  <Privileged>false</Privileged>
+
+  <Support>https://github.com/Alexshailoh4/Memoryloss-Wiki</Support>
+  <Project>https://github.com/Alexshailoh4/Memoryloss-Wiki</Project>
+
+  <Overview>Memoryloss-Wiki with integrated MySQL database and optional cluster support.</Overview>
+  <Category>Tools:</Category>
+
+  <WebUI>http://[IP]:[PORT:80]/</WebUI>
+  <Icon>https://raw.githubusercontent.com/Alexshailoh4/Resources/main/logos/memoryloss-wiki_256x256.png</Icon>
+  <Shell>bash</Shell>
+  <ExtraParams>--stop-timeout=180</ExtraParams>
+
+  <!-- Network -->
+
+  <Config Name="WebUI Port"
+          Target="80"
+          Default="8086"
+          Mode="tcp"
+          Description="Web interface port"
+          Type="Port"
+          Display="always"
+          Required="true"
+          Mask="false">8086</Config>
+
+  <Config Name="Cluster Database Port"
+          Target="3306"
+          Default="3307"
+          Mode="tcp"
+          Description="Replication port for the partner server (cluster mode only). Must match Peer Database Port on the partner."
+          Type="Port"
+          Display="advanced"
+          Required="false"
+          Mask="false">3307</Config>
+
+  <Config Name="Cluster Sync Port"
+          Target="873"
+          Default="8873"
+          Mode="tcp"
+          Description="File sync port for the partner server (cluster mode only). Must match Peer Sync Port on the partner."
+          Type="Port"
+          Display="advanced"
+          Required="false"
+          Mask="false">8873</Config>
+
+  <!-- Persistent storage -->
+
+  <Config Name="Configuration Storage"
+          Target="/config"
+          Default="/mnt/user/appdata/memoryloss-wiki/config"
+          Mode="rw"
+          Description="Persistent configuration files"
+          Type="Path"
+          Display="always"
+          Required="true"
+          Mask="false"/>
+
+  <Config Name="Database Storage"
+          Target="/var/lib/mysql"
+          Default="/mnt/user/appdata/memoryloss-wiki/database"
+          Mode="rw"
+          Description="Persistent MySQL database"
+          Type="Path"
+          Display="always"
+          Required="true"
+          Mask="false"/>
+
+  <Config Name="Upload Storage"
+          Target="/var/www/html/images"
+          Default="/mnt/user/appdata/memoryloss-wiki/uploads"
+          Mode="rw"
+          Description="Wiki uploads and attachments"
+          Type="Path"
+          Display="always"
+          Required="true"
+          Mask="false"/>
+
+  <Config Name="Log Storage"
+          Target="/logs"
+          Default="/mnt/user/appdata/memoryloss-wiki/logs"
+          Mode="rw"
+          Description="Application logs"
+          Type="Path"
+          Display="always"
+          Required="true"
+          Mask="false"/>
+
+  <Config Name="Backup Storage"
+          Target="/backups"
+          Default="/mnt/user/appdata/memoryloss-wiki/backups"
+          Mode="rw"
+          Description="Configuration and database backups"
+          Type="Path"
+          Display="always"
+          Required="true"
+          Mask="false"/>
+
+  <!-- Wiki configuration -->
+
+  <Config Name="Wiki Name"
+          Target="WIKI_NAME"
+          Default="Memoryloss-Wiki"
+          Description="Name of the Wiki"
+          Type="Variable"
+          Display="always"
+          Required="true"
+          Mask="false">Memoryloss-Wiki</Config>
+
+  <Config Name="Wiki Language"
+          Target="WIKI_LANGUAGE"
+          Default="de-ch"
+          Description="MediaWiki language code"
+          Type="Variable"
+          Display="always"
+          Required="true"
+          Mask="false">de-ch</Config>
+
+  <Config Name="Wiki Server URL"
+          Target="WIKI_SERVER"
+          Default=""
+          Description="Full Wiki URL including HTTP or HTTPS"
+          Type="Variable"
+          Display="always"
+          Required="true"
+          Mask="false"/>
+
+  <Config Name="Wiki Administrator"
+          Target="WIKI_ADMIN_USER"
+          Default="admin"
+          Description="Initial Wiki administrator account"
+          Type="Variable"
+          Display="always"
+          Required="true"
+          Mask="false">admin</Config>
+
+  <Config Name="Wiki Administrator Password"
+          Target="WIKI_ADMIN_PASSWORD"
+          Default="#7hOyN*JkfIw6M"
+          Description="Initial Wiki administrator password"
+          Type="Variable"
+          Display="always"
+          Required="true"
+          Mask="true"/>
+
+  <!-- MySQL configuration -->
+
+  <Config Name="MySQL Root Password"
+          Target="MYSQL_ROOT_PASSWORD"
+          Default=""
+          Description="MySQL administrator password"
+          Type="Variable"
+          Display="always"
+          Required="true"
+          Mask="true">Administrator</Config>
+
+  <Config Name="Database Name"
+          Target="MYSQL_DATABASE"
+          Default="memoryloss_wiki"
+          Description="Internal MySQL database name"
+          Type="Variable"
+          Display="advanced"
+          Required="true"
+          Mask="false">memoryloss_wiki</Config>
+
+  <Config Name="Database User"
+          Target="MYSQL_USER"
+          Default="wiki"
+          Description="Internal MySQL database user"
+          Type="Variable"
+          Display="advanced"
+          Required="true"
+          Mask="false">wiki</Config>
+
+  <Config Name="Database Password"
+          Target="MYSQL_PASSWORD"
+          Default=""
+          Description="Internal MySQL database password"
+          Type="Variable"
+          Display="always"
+          Required="true"
+          Mask="true">#7hOyN*JkfIw6M</Config>
+
+  <!-- Cluster: one master, one replica (see README) -->
+
+  <Config Name="Cluster Mode"
+          Target="CLUSTER_MODE"
+          Default="standalone|master|replica"
+          Description="standalone = single server. master = holds the leading database. replica = local copy of the master; edits made here are saved into the master database, so both servers can be used at the same time. Switch a replica to master if the master fails."
+          Type="Variable"
+          Display="always"
+          Required="true"
+          Mask="false">standalone</Config>
+
+  <Config Name="Node ID"
+          Target="CLUSTER_NODE_ID"
+          Default="1"
+          Description="Unique number per server, e.g. 1 on the first and 2 on the second server. Never change it later."
+          Type="Variable"
+          Display="always"
+          Required="true"
+          Mask="false">1</Config>
+
+  <Config Name="Peer Address"
+          Target="CLUSTER_PEER_ADDRESS"
+          Default=""
+          Description="VPN IP address of the other server (cluster mode only)"
+          Type="Variable"
+          Display="always"
+          Required="false"
+          Mask="false"/>
+
+  <Config Name="Cluster Secret"
+          Target="CLUSTER_SECRET"
+          Default=""
+          Description="Shared secret for replication and file sync, at least 12 characters, identical on both servers (cluster mode only)"
+          Type="Variable"
+          Display="always"
+          Required="false"
+          Mask="true"/>
+
+  <Config Name="Automatic Failover"
+          Target="CLUSTER_AUTO_FAILOVER"
+          Default="false|true"
+          Description="Replica only: become master automatically when the master is unreachable. Risk: if only the VPN fails, both servers accept changes and one side must be resynchronized later."
+          Type="Variable"
+          Display="always"
+          Required="false"
+          Mask="false">false</Config>
+
+  <Config Name="Failover Timeout"
+          Target="CLUSTER_FAILOVER_TIMEOUT"
+          Default="60"
+          Description="Seconds the master must be unreachable before automatic failover"
+          Type="Variable"
+          Display="advanced"
+          Required="false"
+          Mask="false">60</Config>
+
+  <Config Name="Peer Database Port"
+          Target="CLUSTER_PEER_DB_PORT"
+          Default="3307"
+          Description="Cluster Database Port configured on the other server"
+          Type="Variable"
+          Display="advanced"
+          Required="false"
+          Mask="false">3307</Config>
+
+  <Config Name="Peer Sync Port"
+          Target="CLUSTER_PEER_SYNC_PORT"
+          Default="8873"
+          Description="Cluster Sync Port configured on the other server"
+          Type="Variable"
+          Display="advanced"
+          Required="false"
+          Mask="false">8873</Config>
+
+  <Config Name="File Sync Interval"
+          Target="CLUSTER_SYNC_INTERVAL"
+          Default="30"
+          Description="Seconds between upload synchronizations (both directions) on the replica"
+          Type="Variable"
+          Display="advanced"
+          Required="false"
+          Mask="false">30</Config>
+
+</Container>
